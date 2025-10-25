@@ -25,7 +25,7 @@ sol! {
             address to,
             uint deadline
         ) external returns (uint[] memory amounts);
-        
+
         function getAmountsOut(uint amountIn, address[] calldata path)
             external view returns (uint[] memory amounts);
     }
@@ -55,4 +55,3 @@ sol! {
         function token1() external view returns (address);
     }
 }
-

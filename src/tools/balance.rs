@@ -6,14 +6,17 @@ use crate::ethereum::EthereumClient;
 use crate::types::{BalanceResponse, GetBalanceInput};
 
 /// Get balance for ETH or ERC20 tokens
-pub async fn get_balance(client: &EthereumClient, input: GetBalanceInput) -> Result<BalanceResponse> {
-    let address = EthereumClient::parse_address(&input.address)
-        .context("Invalid wallet address")?;
+pub async fn get_balance(
+    client: &EthereumClient,
+    input: GetBalanceInput,
+) -> Result<BalanceResponse> {
+    let address =
+        EthereumClient::parse_address(&input.address).context("Invalid wallet address")?;
 
     if let Some(token_addr_str) = input.token_address {
         // ERC20 token balance
-        let token_address = EthereumClient::parse_address(&token_addr_str)
-            .context("Invalid token address")?;
+        let token_address =
+            EthereumClient::parse_address(&token_addr_str).context("Invalid token address")?;
 
         let balance = client.get_token_balance(token_address, address).await?;
         let decimals = client.get_token_decimals(token_address).await?;
@@ -37,7 +40,7 @@ pub async fn get_balance(client: &EthereumClient, input: GetBalanceInput) -> Res
         // ETH balance
         let balance = client.get_eth_balance(address).await?;
         let balance_str = balance.to_string();
-        
+
         // ETH has 18 decimals
         let balance_decimal = Decimal::from_str(&balance_str)?;
         let divisor = Decimal::from(10u64.pow(18));
@@ -67,4 +70,3 @@ mod tests {
         assert_eq!(formatted.to_string(), "1");
     }
 }
-

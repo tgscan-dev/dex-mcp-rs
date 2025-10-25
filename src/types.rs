@@ -54,4 +54,3 @@ pub struct SwapTokensInput {
     pub amount: String,
     pub slippage_tolerance: f64, // e.g., 0.5 for 0.5%
 }
-

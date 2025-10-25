@@ -6,14 +6,19 @@ use crate::ethereum::EthereumClient;
 use crate::types::{GetTokenPriceInput, TokenPriceResponse};
 
 /// Get token price from Uniswap V2 pool reserves
-pub async fn get_token_price(client: &EthereumClient, input: GetTokenPriceInput) -> Result<TokenPriceResponse> {
-    let token_address = EthereumClient::parse_address(&input.token_address)
-        .context("Invalid token address")?;
-    
+pub async fn get_token_price(
+    client: &EthereumClient,
+    input: GetTokenPriceInput,
+) -> Result<TokenPriceResponse> {
+    let token_address =
+        EthereumClient::parse_address(&input.token_address).context("Invalid token address")?;
+
     let weth_address = EthereumClient::parse_address(&client.config.weth_address)?;
 
     // Get the pair address for token/WETH
-    let pair_address = client.get_pair_address(token_address, weth_address).await
+    let pair_address = client
+        .get_pair_address(token_address, weth_address)
+        .await
         .context("Failed to get pair address")?;
 
     // Get reserves from the pair
@@ -109,4 +114,3 @@ mod tests {
         assert_eq!(price, Decimal::from(3000));
     }
 }
-

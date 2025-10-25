@@ -18,10 +18,8 @@ impl Config {
         dotenvy::dotenv().ok(); // Load .env file if present
 
         Ok(Config {
-            rpc_url: env::var("RPC_URL")
-                .context("RPC_URL must be set")?,
-            private_key: env::var("PRIVATE_KEY")
-                .context("PRIVATE_KEY must be set")?,
+            rpc_url: env::var("RPC_URL").context("RPC_URL must be set")?,
+            private_key: env::var("PRIVATE_KEY").context("PRIVATE_KEY must be set")?,
             uniswap_v2_router: env::var("UNISWAP_V2_ROUTER")
                 .unwrap_or_else(|_| "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D".to_string()),
             uniswap_v2_factory: env::var("UNISWAP_V2_FACTORY")
@@ -33,4 +31,3 @@ impl Config {
         })
     }
 }
-

@@ -171,9 +171,9 @@ fn create_protocol(client: Arc<EthereumClient>) -> Protocol {
         Box::new(move |request, _extra: RequestHandlerExtra| {
             let client = Arc::clone(&client_for_handler);
             Box::pin(async move {
-                let params = request.params.ok_or_else(|| {
-                    McpError::InvalidRequest("Missing parameters".to_string())
-                })?;
+                let params = request
+                    .params
+                    .ok_or_else(|| McpError::InvalidRequest("Missing parameters".to_string()))?;
 
                 let tool_name = params
                     .get("name")
